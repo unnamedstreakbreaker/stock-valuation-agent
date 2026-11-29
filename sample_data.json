@@ -1,0 +1,43 @@
+{
+  "company_name": "Sample Industries Ltd (FICTIONAL TEST DATA)",
+  "ticker": "SAMPLE",
+  "exchange": "NSE",
+  "currency": "INR",
+  "scale": "crore",
+  "as_of_date": "2026-11-27",
+  "price": {"current": 1450, "high_52w": 1620, "low_52w": 1180, "dma_200": 1390, "market_cap": 72500},
+  "quarterly_results": [
+    {"quarter": "Q2 FY27", "revenue": 6200, "ebitda": 1240, "net_profit": 760, "eps": 15.2},
+    {"quarter": "Q1 FY27", "revenue": 5900, "ebitda": 1150, "net_profit": 700, "eps": 14.0},
+    {"quarter": "Q4 FY26", "revenue": 6050, "ebitda": 1180, "net_profit": 720, "eps": 14.4},
+    {"quarter": "Q3 FY26", "revenue": 5600, "ebitda": 1060, "net_profit": 640, "eps": 12.8}
+  ],
+  "fundamentals": {
+    "eps_ttm": 56.4, "book_value_per_share": 310, "ebitda_ttm": 4630, "net_debt": 1800,
+    "fcf_ttm": 2100, "shares_outstanding": 50, "pe_ttm": 25.7, "pb": 4.7,
+    "roe_pct": 18.5, "roce_pct": 21.0, "debt_to_equity": 0.25, "operating_margin_pct": 19.8,
+    "ocf_to_net_profit": 0.95, "dividend_yield_pct": 1.1,
+    "revenue_cagr_3y_pct": 13.5, "profit_cagr_3y_pct": 17.0,
+    "historical_pe_median_5y": 24.0, "expected_eps_growth_pct": 14.0
+  },
+  "peers": [
+    {"name": "Peer A", "pe": 28.0, "ev_ebitda": 16.5},
+    {"name": "Peer B", "pe": 22.5, "ev_ebitda": 14.0},
+    {"name": "Peer C", "pe": 31.0, "ev_ebitda": 18.0}
+  ],
+  "shareholding": {"promoter_pct": 54.0, "promoter_change_1y_pct": 0.0, "pledged_pct": 0.0,
+                   "fii_change_1y_pct": 1.2, "dii_change_1y_pct": 0.8},
+  "performance": {"return_1y_pct": 18.0, "return_3y_pct": 62.0, "benchmark_name": "Nifty 50",
+                  "benchmark_return_1y_pct": 9.0},
+  "analyst_targets": {"low": 1300, "mean": 1680, "high": 1900, "count": 18},
+  "market_conditions": ["Fictional: sector demand steady; RBI on hold."],
+  "recent_news": [
+    {"date": "2026-11-10", "headline": "Fictional: Q2 profit up 19% YoY", "sentiment": "positive"},
+    {"date": "2026-10-02", "headline": "Fictional: new plant commissioned", "sentiment": "positive"}
+  ],
+  "positives": ["Fictional test positive"],
+  "risks": ["Fictional test risk"],
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": [{"title": "Fictional test data", "url": "https://example.com"}]
+}
