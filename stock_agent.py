@@ -3,6 +3,8 @@
 Stock valuation agent.
 
   python stock_agent.py "Tata Motors"                  # research + valuation
+  python stock_agent.py "TCS" "Infosys" "Wipro"        # batch: compare several companies
+  python stock_agent.py --file watchlist.txt           # batch from a file (one name per line)
   python stock_agent.py "Apple" --us                   # US defaults (r=9%, tg=3%)
   python stock_agent.py --from-json reports/x.json     # re-value saved data, no API calls
 
@@ -99,10 +101,42 @@ def render_report(data: dict, v: Valuation) -> str:
     return "\n".join(x for x in L if x is not None)
 
 
+def render_summary(rows: list[dict]) -> str:
+    """Comparison table for a batch run, ranked by 12-month base-case upside."""
+    ok = sorted([r for r in rows if "error" not in r],
+                key=lambda r: r["v"].upside_pct.get("base", float("-inf")), reverse=True)
+    L = ["# Watchlist comparison", "",
+         "| Rank | Company | Current | Base price (fair value) | 12m bear | 12m base | 12m bull | "
+         "Base upside | Valuation | Outlook (score) | Confidence |",
+         "|---:|---|---:|---:|---:|---:|---:|---:|---|---|---|"]
+    for i, r in enumerate(ok, 1):
+        v, d = r["v"], r["data"]
+        c = {"INR": "₹", "USD": "$"}.get(d.get("currency", ""), "")
+        up = v.upside_pct.get("base")
+        L.append(f"| {i} | [{d.get('company_name')}]({r['slug']}.md) | {_fmt(v.current_price, c)} | "
+                 f"{_fmt(v.fair_value, c)} | {_fmt(v.targets.get('bear'), c)} | "
+                 f"{_fmt(v.targets.get('base'), c)} | {_fmt(v.targets.get('bull'), c)} | "
+                 f"{'n/a' if up is None else f'{up:+.1f}%'} | {v.verdict} | "
+                 f"{v.outlook} ({v.score}) | {v.confidence} |")
+    failed = [r for r in rows if "error" in r]
+    if failed:
+        L += ["", "## Not analysed"] + [f"- {r['company']}: {r['error']}" for r in failed]
+    L += ["", "_Ranked by 12-month base-case upside. Research output only — not investment advice._"]
+    return "\n".join(L)
+
+
+def _save(out: Path, data: dict, v: Valuation) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", data.get("company_name", "company").lower()).strip("-")
+    (out / f"{slug}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    (out / f"{slug}.md").write_text(render_report(data, v))
+    return slug
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("company", nargs="?", help="Company name or ticker")
-    ap.add_argument("--from-json", help="Skip research; value a saved dataset")
+    ap.add_argument("companies", nargs="*", help="One or more company names or tickers")
+    ap.add_argument("--file", help="Text file with one company per line (# for comments)")
+    ap.add_argument("--from-json", nargs="+", help="Skip research; value saved dataset(s)")
     ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--us", action="store_true", help="US defaults: cost of equity 9%%, terminal growth 3%%")
     ap.add_argument("--coe", type=float, help="Cost of equity, e.g. 0.12")
@@ -118,25 +152,42 @@ def main() -> None:
     if args.tg is not None:
         a.terminal_growth = args.tg
 
-    if args.from_json:
-        data = json.loads(Path(args.from_json).read_text())
-    elif args.company:
-        from research_agent import research_company
-        print(f"Researching {args.company} ...")
-        data = research_company(args.company, model=args.model, basic_tools=args.basic_tools)
-    else:
-        ap.error("give a company name or --from-json")
-
-    v = value_stock(data, a)
-    report = render_report(data, v)
+    companies = list(args.companies)
+    if args.file:
+        companies += [ln.strip() for ln in Path(args.file).read_text().splitlines()
+                      if ln.strip() and not ln.strip().startswith("#")]
+    if not companies and not args.from_json:
+        ap.error("give company names, --file, or --from-json")
 
     out = Path(args.out)
     out.mkdir(exist_ok=True)
-    slug = re.sub(r"[^a-z0-9]+", "-", data.get("company_name", "company").lower()).strip("-")
-    (out / f"{slug}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
-    (out / f"{slug}.md").write_text(report)
-    print(report)
-    print(f"\nSaved: {out / (slug + '.md')} and {out / (slug + '.json')}")
+    rows: list[dict] = []
+
+    jobs = [("json", p) for p in (args.from_json or [])] + [("web", c) for c in companies]
+    for n, (kind, item) in enumerate(jobs, 1):
+        print(f"[{n}/{len(jobs)}] {item}")
+        try:
+            if kind == "json":
+                data = json.loads(Path(item).read_text())
+            else:
+                from research_agent import research_company
+                data = research_company(item, model=args.model, basic_tools=args.basic_tools)
+            v = value_stock(data, a)
+            slug = _save(out, data, v)
+            rows.append({"company": item, "data": data, "v": v, "slug": slug})
+            if len(jobs) == 1:
+                print(render_report(data, v))
+        except Exception as e:  # keep going with the rest of the list
+            print(f"   failed: {e}")
+            rows.append({"company": item, "error": str(e)})
+
+    if len(jobs) > 1:
+        summary = render_summary(rows)
+        (out / "summary.md").write_text(summary)
+        print(summary)
+        print(f"\nSaved per-company reports and {out / 'summary.md'}")
+    else:
+        print(f"\nSaved reports in {out}/")
 
 
 if __name__ == "__main__":

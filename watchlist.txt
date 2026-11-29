@@ -1,0 +1,5 @@
+# One company per line. Lines starting with # are ignored.
+Tata Consultancy Services
+Infosys
+HDFC Bank
+Reliance Industries

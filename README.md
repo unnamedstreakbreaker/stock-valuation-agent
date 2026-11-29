@@ -10,6 +10,13 @@ server-side **web_search** and **web_fetch** tools, then reports:
 - **Verdict**: undervalued, fair or overvalued; a 0-100 fundamentals score; a confidence level;
   positives, risks, red flags and sources
 
+## Batch / watchlist mode
+
+Pass several names, or a `--file` with one per line. Each company gets its own report, plus
+`reports/summary.md`, which ranks them all by 12-month base-case upside and shows current price,
+fair value, bear/base/bull targets, verdict, score and confidence. If one company fails, the
+rest of the list still runs.
+
 ## How it works
 
 ```
@@ -36,6 +43,8 @@ pip install -r requirements.txt
 export ANTHROPIC_API_KEY=sk-ant-...
 
 python stock_agent.py "Tata Motors"                 # Indian defaults: CoE 12%, terminal growth 5%
+python stock_agent.py "TCS" "Infosys" "Wipro"       # compare several → reports/summary.md
+python stock_agent.py --file watchlist.txt          # your watchlist, one company per line
 python stock_agent.py "Microsoft" --us              # US defaults: CoE 9%, terminal growth 3%
 python stock_agent.py "HDFC Bank" --model claude-opus-5-5 --coe 0.11
 python stock_agent.py --from-json reports/tata-motors.json   # re-value without new API calls
