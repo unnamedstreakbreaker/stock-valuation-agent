@@ -1,0 +1,74 @@
+name: Analyze stocks
+
+# Runs only when you start it from the Actions tab (no automatic schedule).
+on:
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: "Companies, comma-separated (leave empty to use watchlist.txt)"
+        required: false
+        default: ""
+      market:
+        description: "Market defaults"
+        type: choice
+        options: [india, us]
+        default: india
+      model:
+        description: "Claude model"
+        required: false
+        default: "claude-sonnet-5-5"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          COMPANIES: ${{ inputs.companies }}
+          MARKET: ${{ inputs.market }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add ANTHROPIC_API_KEY under Settings > Secrets and variables > Actions"; exit 1
+          fi
+          ARGS=(--model "$MODEL" --out reports)
+          [ "$MARKET" = "us" ] && ARGS+=(--us)
+          if [ -n "$COMPANIES" ]; then
+            IFS=',' read -ra LIST <<< "$COMPANIES"
+            for c in "${LIST[@]}"; do c="$(echo "$c" | xargs)"; [ -n "$c" ] && ARGS+=("$c"); done
+          else
+            ARGS+=(--file watchlist.txt)
+          fi
+          python stock_agent.py "${ARGS[@]}"
+
+      - name: Publish results to run summary
+        if: always()
+        run: |
+          if [ -f reports/summary.md ]; then
+            cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            for f in reports/*.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-reports-${{ github.run_number }}
+          path: reports/
+          if-no-files-found: ignore
+          retention-days: 30

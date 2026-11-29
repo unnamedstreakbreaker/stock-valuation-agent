@@ -54,6 +54,16 @@ python stock_agent.py --from-json sample_data.json           # offline demo on f
 `--basic-tools` switches to `web_search_20250305` / `web_fetch_20250910` for platforms
 without dynamic filtering (for example Azure-hosted Foundry).
 
+## Run on GitHub (no local setup)
+
+1. Go to **Settings → Secrets and variables → Actions → New repository secret** and add `ANTHROPIC_API_KEY`.
+2. Go to **Actions → Analyze stocks → Run workflow** and enter companies such as `TCS, Infosys, HDFC Bank`.
+   Leave the field empty to use `watchlist.txt`. Pick `india` or `us`.
+3. When the run finishes, the ranked comparison table is on the run's summary page. You can
+   download the full per-company reports under **Artifacts**.
+
+The workflow runs only when you start it, so it never spends API credits on its own.
+
 ## Tuning
 
 - Method weights: `valuation.py → value_stock()` (P/E 0.40, EV/EBITDA 0.35, DCF 0.25)
