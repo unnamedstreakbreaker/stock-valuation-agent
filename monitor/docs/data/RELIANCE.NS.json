@@ -7,7 +7,7 @@
  "sector": "Energy",
  "industry": "Oil & Gas Refining & Marketing",
  "is_financial": false,
- "updated": "2026-12-02T10:50:40+00:00",
+ "updated": "2026-12-02T10:52:05+00:00",
  "quote_time": "2026-12-02T09:58:07+00:00",
  "data_source": "Yahoo Finance (via yfinance)",
  "price": {
@@ -15,7 +15,7 @@
   "high_52w": 1611.8,
   "low_52w": 1152.2,
   "dma_200": 1313.667,
-  "market_cap": 18256658169856.0
+  "market_cap": null
  },
  "valuation": {
   "cost_of_equity": 0.12,
@@ -24,14 +24,14 @@
   "growth_source": "consensus EPS growth",
   "methods": {
    "pe": {
-    "value": 1434.7694633017172,
-    "multiple": 23.64484942817596,
+    "value": 1434.6813665658844,
+    "multiple": 23.643397603261114,
     "detail": "EPS 60.68 x P/E 23.6 (peer median None, own 5y median 23.6)",
     "weight": 0.533
    },
    "ev_ebitda": {
-    "value": 1372.0534620835278,
-    "multiple": 11.228390269236904,
+    "value": 1372.0570874758887,
+    "multiple": 11.227806501486448,
     "detail": "(EBITDA x 11.2 [own historical median] - net debt) / shares",
     "weight": 0.467
    }
@@ -40,21 +40,21 @@
    "pe",
    "ev_ebitda"
   ],
-  "fair_value": 1405.5019960665622,
+  "fair_value": 1405.4567029905531,
   "targets": {
-   "bear": 1094.3800742172682,
-   "base": 1508.5252923782411,
-   "bull": 1864.110269873101
+   "bear": 1094.3448072165645,
+   "base": 1508.4766793197605,
+   "bull": 1864.0501978928553
   },
   "verdict": "Fairly valued",
   "notes": [
    "DCF skipped: discounted FCF does not cover net debt (value <= 0)."
   ],
   "upside": {
-   "fair": 0.04180712776411122,
-   "bear": -0.18880729803775242,
-   "base": 0.11817159022922041,
-   "bull": 0.3817435845179018
+   "fair": 0.04177355495556534,
+   "bear": -0.18883343916939843,
+   "base": 0.11813555653380825,
+   "bull": 0.38169905706979135
   }
  },
  "analyst": {
@@ -90,11 +90,11 @@
   "ocf_to_net_profit": 2.2659602624057866,
   "fcf_ttm": 118661251072.0,
   "net_debt": 2417350148096.0,
-  "shares": 13532472634.0,
+  "shares": 13531641722.346737,
   "revenue_cagr_3y": 0.0639405357459426,
   "profit_cagr_3y": 0.0658907750634663,
-  "pe_5y_median": 23.64484942817596,
-  "ev_ebitda_hist_median": 11.228390269236904,
+  "pe_5y_median": 23.643397603261114,
+  "ev_ebitda_hist_median": 11.227806501486448,
   "consensus_eps_growth": 0.0733,
   "insider_pct": 0.51862997,
   "institution_pct": 0.28484,
@@ -1223,10 +1223,10 @@
   {
    "date": "2026-12-02",
    "price": 1349.1,
-   "fair": 1405.5019960665622,
-   "bear": 1094.3800742172682,
-   "base": 1508.5252923782411,
-   "bull": 1864.110269873101,
+   "fair": 1405.4567029905531,
+   "bear": 1094.3448072165645,
+   "base": 1508.4766793197605,
+   "bull": 1864.0501978928553,
    "verdict": "Fairly valued",
    "score": 58
   }
