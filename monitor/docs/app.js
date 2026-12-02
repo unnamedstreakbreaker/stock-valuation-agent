@@ -17,10 +17,12 @@ let INDEX = { companies: [] }, CUR = null, observers = [];
 
 async function loadIndex() {
   try { INDEX = await get("data/index.json"); } catch { INDEX = { companies: [] }; }
+  const ld = $("#ovLoad"); if (ld) ld.remove();
   $("#updated").textContent = INDEX.updated ? "Data refreshed " + when(INDEX.updated) : "";
   const groups = {};
   INDEX.companies.forEach((c) => (groups[c.group] ||= []).push(c));
   const sel = $("#company"), keep = sel.value || decodeURIComponent(location.hash.slice(1));
+  sel.disabled = false;
   sel.innerHTML = `<option value="">— Select a software company —</option>` + Object.entries(groups).map(([g, cs]) =>
     `<optgroup label="${esc(g)}">${cs.map((c) => `<option value="${esc(c.symbol)}">${esc(c.name)} (${esc(c.nse_code)})</option>`).join("")}</optgroup>`).join("");
   if (!INDEX.companies.length) sel.innerHTML = `<option value="">First data build in progress — refresh in a few minutes</option>`;
@@ -105,8 +107,11 @@ function skillSentence(bt) {
 async function showDetail(sym) {
   observers.forEach((o) => o.disconnect()); observers = [];
   $("#overview").hidden = true; const el = $("#detail"); el.hidden = false; $("#company").value = sym;
-  el.innerHTML = "<p class='muted' style='margin-top:30px'>Loading company profile, history and forecast…</p>";
-  let r; try { r = await get("data/" + sym + ".json"); } catch { el.innerHTML = `<p class="panel" style="margin-top:24px">No data for ${esc(sym)} yet.</p>`; return; }
+  const nm = (INDEX.companies.find((c) => c.symbol === sym) || {}).name || sym;
+  el.innerHTML = `<div class="loader big-load" role="status"><span class="spin" aria-hidden="true"></span><div><b>Loading ${esc(nm)}</b><br><span class="muted small">Profile, price history and 5-day forecast…</span></div></div>`;
+  $("#go").disabled = true; $("#go").classList.add("busy");
+  let r; try { r = await get("data/" + sym + ".json"); } catch { $("#go").disabled = false; $("#go").classList.remove("busy"); el.innerHTML = `<p class="panel" style="margin-top:24px">Couldn't load ${esc(sym)}. Check your connection and try again.</p>`; return; }
+  $("#go").disabled = false; $("#go").classList.remove("busy");
   CUR = r;
   const f = r.forecast, last = f.path[f.path.length - 1], p = r.price, pr = r.profile || {}, v = r.valuation || {}, a = r.analyst || {}, q = r.ratios || {};
   const lr = r.live_record;

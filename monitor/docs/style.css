@@ -60,3 +60,11 @@ table.grid{width:100%;border-collapse:collapse;background:var(--panel);font-vari
 footer{padding-block:30px 40px}
 p.lead{max-width:75ch}
 @media(max-width:600px){.grid{font-size:13px}.grid th,.grid td{padding:8px}}
+
+.loader{display:flex;align-items:center;gap:14px;padding:22px 4px;color:var(--muted);font-size:15px}
+.loader.big-load{justify-content:center;min-height:52vh;padding:40px 0;color:var(--ink)}
+.spin{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.big-load .spin{width:44px;height:44px;border-width:4px}
+button.busy{opacity:.7;cursor:progress}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}

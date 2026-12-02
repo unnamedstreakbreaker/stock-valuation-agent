@@ -20,7 +20,7 @@
   <div class="wrap">
     <label for="company" class="lbl">Choose a company listed on NSE</label>
     <div class="pick-row">
-      <select id="company"><option value="">Loading companies…</option></select>
+      <select id="company" disabled><option value="">Loading companies…</option></select>
       <button id="go" type="button">Analyse</button>
     </div>
     <p class="muted small">Software and IT services companies: the Nifty IT index members plus other NSE-listed software firms.</p>
@@ -31,6 +31,7 @@
   <section id="overview">
     <h2>All companies at a glance</h2>
     <p class="muted small">Expected move over the next 5 trading days. “Edge vs baseline” compares the model's 1-year backtest error with simply assuming the price stays flat; a negative number means the baseline did better.</p>
+    <div class="loader" id="ovLoad" role="status"><span class="spin" aria-hidden="true"></span>Loading latest prices and forecasts…</div>
     <div class="scroll"><table class="grid" id="ovTable"></table></div>
   </section>
   <section id="detail" hidden></section>
