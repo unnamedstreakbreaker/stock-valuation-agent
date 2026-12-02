@@ -3,35 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stock Valuation Monitor</title>
+<title>NSE Software Stocks · 5-Day Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a href="#" class="brand"><span class="logo">◆</span> Valuation Monitor</a>
-  <span id="updated" class="muted"></span>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a href="#" class="brand">NSE Software Stocks <span>· 5-day forecast</span></a>
+    <span id="updated" class="muted small"></span>
+  </div>
 </header>
 
-<main>
-  <section class="search">
-    <form id="searchForm" autocomplete="off">
-      <input id="q" placeholder="Company name or ticker, e.g. Tata Motors, INFY.NS, Microsoft" aria-label="Company">
-      <button type="submit">Check</button>
-    </form>
-    <div id="searchResult"></div>
-  </section>
+<section class="picker">
+  <div class="wrap">
+    <label for="company" class="lbl">Choose a company listed on NSE</label>
+    <div class="pick-row">
+      <select id="company"><option value="">Loading companies…</option></select>
+      <button id="go" type="button">Analyse</button>
+    </div>
+    <p class="muted small">Software and IT services companies: the Nifty IT index members plus other NSE-listed software firms.</p>
+  </div>
+</section>
 
-  <section id="listView">
-    <h2>Watchlist <span class="muted small">ranked by 12-month base-case upside</span></h2>
-    <div class="tablewrap"><table id="rank" class="grid"></table></div>
-    <p class="muted small">Prices refresh hourly during NSE and US market hours. Each refresh re-runs the valuation and checks every company against its first prediction.</p>
+<main class="wrap">
+  <section id="overview">
+    <h2>All companies at a glance</h2>
+    <p class="muted small">Expected move over the next 5 trading days. “Edge vs baseline” compares the model's 1-year backtest error with simply assuming the price stays flat; a negative number means the baseline did better.</p>
+    <div class="scroll"><table class="grid" id="ovTable"></table></div>
   </section>
-
-  <section id="detailView" hidden></section>
+  <section id="detail" hidden></section>
 </main>
 
-<footer class="muted small">
-  Data: Yahoo Finance via yfinance. Valuation: P/E, EV/EBITDA, DCF blend (P/B for banks).
+<footer class="wrap muted small">
+  Quotes and history: Yahoo Finance (NSE listings), refreshed hourly in market hours. Forecasts are statistical estimates from past prices only.
   Research output based on stated assumptions, not investment advice.
 </footer>
 <script src="app.js"></script>

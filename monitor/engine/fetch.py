@@ -163,6 +163,16 @@ def gather(symbol: str, peers: list[str] | None = None) -> dict:
     d["dma_200"] = _num(info.get("twoHundredDayAverage")) or (
         float(close.tail(200).mean()) if close is not None and len(close) >= 200 else None)
     d["market_cap"] = _num(info.get("marketCap"))
+    d["profile"] = {k: info.get(v) for k, v in {
+        "summary": "longBusinessSummary", "employees": "fullTimeEmployees", "website": "website",
+        "city": "city", "country": "country", "beta": "beta", "dividend_yield": "dividendYield",
+        "forward_pe": "forwardPE", "profit_margin": "profitMargins", "revenue_growth": "revenueGrowth",
+        "earnings_growth": "earningsGrowth", "prev_close": "previousClose", "day_change_pct": "regularMarketChangePercent",
+        "volume": "volume", "avg_volume": "averageVolume", "officer": "companyOfficers"}.items()}
+    offs = d["profile"].pop("officer") or []
+    d["profile"]["ceo"] = next((o.get("name") for o in offs if "ceo" in (o.get("title") or "").lower()), None)
+    d["_close"] = close
+    d["_volume"] = hist["Volume"] if not hist.empty else None
 
     # quarterly results
     q = None

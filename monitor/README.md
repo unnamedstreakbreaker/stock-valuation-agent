@@ -1,20 +1,19 @@
-# Stock Valuation Monitor
+# NSE Software Stocks – 5-day forecast
 
-Type a company name → it is validated against Yahoo Finance listings → current price, base (fair) price and 12-month bear/base/bull targets are computed → the company is monitored hourly against that first prediction.
+Pick an NSE-listed software company from the dropdown (Nifty IT members plus other NSE software firms such as KPIT, Tata Elxsi, LTTS). The page shows:
+
+- **5-day forecast**: predicted close for each of the next 5 trading days, an 80% range, the chance the price ends higher, and a **baseline** (price stays at the last close).
+- **Honest skill check**: a walk-forward backtest over the last year compares the model's 5-day error and direction hit rate with the baseline. A live track record scores every saved prediction once its fifth day closes.
+- **Profit calculator**: expected profit/loss and range for an amount you enter.
+- **Analysis**: trend vs 50/200-day averages, RSI, volatility, momentum, strength vs Nifty IT.
+- **History** (1M–5Y chart, returns), **company profile**, **quarterly results**, **fundamental fair value + 12-month targets**, peers and news.
 
 **Live:** https://raw.githack.com/unnamedstreakbreaker/stock-valuation-agent/main/monitor/docs/index.html
 (or https://unnamedstreakbreaker.github.io/stock-valuation-agent/ once GitHub Pages is set to *GitHub Actions*)
 
 ## How it works
-- `engine/fetch.py` – resolves a name/ticker on Yahoo Finance (prefers the NSE listing for Indian companies) and pulls price, statements, ratios, consensus, ownership, news.
-- `engine/valuation.py` – P/E (40%), EV/EBITDA (35%), DCF (25%) blend; P/B + ROE for banks/NBFCs; targets, verdict, 0–100 score, confidence.
-- `engine/run.py` – `add`, `remove`, `refresh`; keeps the first prediction, daily history and alerts (±5% moves, target crossings, verdict changes) in `docs/data/*.json`.
-- `../.github/workflows/monitor.yml` – runs hourly in NSE and US market hours, on owner issues titled `add: <company>` / `remove: <company>`, or manually; commits data and redeploys GitHub Pages.
-- `docs/` – static dashboard.
+`engine/build.py` runs in GitHub Actions hourly during NSE hours: it pulls NSE quotes, 5 years of history, statements and profile from Yahoo Finance, runs `engine/predict.py` (ridge regression on price features → 5-day log return; naive baseline; walk-forward backtest) and `engine/valuation.py`, then commits JSON to `docs/data/`. `docs/` is a static site.
 
-## Add a company
-In the dashboard type the name and press **Validate & add** (opens a prefilled issue), or open an issue titled `add: Tata Motors` with optional `peers: TATAMOTORS.NS, M&M.NS` in the body. The bot comments with the result and closes the issue.
+Add companies by editing `UNIVERSE` in `engine/build.py`.
 
-Defaults: India cost of equity 12%, terminal growth 5%; US 9% / 3%. Where no peers are given, the company's own historical P/E and EV/EBITDA medians are used and this is listed as a data gap.
-
-_Research output based on stated assumptions, not investment advice._
+_Statistical estimates from past prices only. Research output based on stated assumptions, not investment advice._

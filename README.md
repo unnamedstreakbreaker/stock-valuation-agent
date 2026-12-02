@@ -77,6 +77,6 @@ The workflow runs only when you start it, so it never spends API credits on its 
 - Quotes found through search can be delayed or stale. Check `as_of_date`.
 - This is a research tool, not investment advice.
 
-## Live monitor (web UI)
+## Live dashboard: NSE software stocks, 5-day forecast
 
-`monitor/` holds a self-contained dashboard: type a company name, it is validated on Yahoo Finance, valued with the same method, and re-checked hourly against its first prediction. Live at https://raw.githack.com/unnamedstreakbreaker/stock-valuation-agent/main/monitor/docs/index.html (see `monitor/README.md`).
+`monitor/` holds a web dashboard: choose an NSE-listed software company from a dropdown to see its profile, price history, analysis and a 5-trading-day price forecast against a no-change baseline, with backtest and live track record. Live at https://raw.githack.com/unnamedstreakbreaker/stock-valuation-agent/main/monitor/docs/index.html (see `monitor/README.md`).
