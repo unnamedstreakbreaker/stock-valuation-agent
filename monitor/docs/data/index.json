@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:41:06+00:00",
+ "updated": "2026-12-02T10:50:42+00:00",
  "companies": [
   {
    "symbol": "RELIANCE.NS",
@@ -7,18 +7,18 @@
    "exchange": "NSE",
    "currency": "INR",
    "current": 1349.1,
-   "fair": 1405.4567029905531,
+   "fair": 1405.5019960665622,
    "targets": {
-    "bear": 1094.3448072165645,
-    "base": 1508.4766793197605,
-    "bull": 1864.0501978928553
+    "bear": 1094.3800742172682,
+    "base": 1508.5252923782411,
+    "bull": 1864.110269873101
    },
-   "upside_base": 0.11813555653380825,
+   "upside_base": 0.11817159022922041,
    "verdict": "Fairly valued",
    "score": 58,
    "outlook": "Neutral",
    "confidence": "Medium",
-   "updated": "2026-12-02T10:41:03+00:00",
+   "updated": "2026-12-02T10:50:40+00:00",
    "alerts": 2,
    "last_alert": {
     "time": "2026-12-02T10:38:45+00:00",
@@ -32,18 +32,18 @@
    "exchange": "NasdaqGS",
    "currency": "USD",
    "current": 351.19,
-   "fair": 216.45755541358852,
+   "fair": 205.7754849166602,
    "targets": {
-    "bear": 177.04496372388235,
-    "base": 242.95196019621176,
-    "bull": 299.3088493236936
+    "bear": 168.3078846230347,
+    "base": 230.96240427045942,
+    "bull": 284.538109523361
    },
-   "upside_base": -0.3082036498869223,
+   "upside_base": -0.3423434486447239,
    "verdict": "Overvalued",
    "score": 85,
    "outlook": "Strong",
    "confidence": "High",
-   "updated": "2026-12-02T10:41:06+00:00",
+   "updated": "2026-12-02T10:50:42+00:00",
    "alerts": 1,
    "last_alert": {
     "time": "2026-12-02T10:37:44+00:00",

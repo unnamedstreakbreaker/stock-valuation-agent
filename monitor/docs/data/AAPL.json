@@ -7,7 +7,7 @@
  "sector": "Technology",
  "industry": "Consumer Electronics",
  "is_financial": false,
- "updated": "2026-12-02T10:41:06+00:00",
+ "updated": "2026-12-02T10:50:42+00:00",
  "quote_time": "2026-12-01T21:00:01+00:00",
  "data_source": "Yahoo Finance (via yfinance)",
  "price": {
@@ -24,9 +24,9 @@
   "growth_source": "consensus EPS growth",
   "methods": {
    "pe": {
-    "value": 250.07031361212134,
-    "multiple": 28.06625293065335,
-    "detail": "EPS 8.91 x P/E 28.1 (peer median 20.5, own 5y median 35.6)",
+    "value": 223.36513736980046,
+    "multiple": 25.069038986509593,
+    "detail": "EPS 8.91 x P/E 25.1 (peer median 15.6, own 5y median 34.6)",
     "weight": 0.4
    },
    "ev_ebitda": {
@@ -46,19 +46,19 @@
    "ev_ebitda",
    "dcf"
   ],
-  "fair_value": 216.45755541358852,
+  "fair_value": 205.7754849166602,
   "targets": {
-   "bear": 177.04496372388235,
-   "base": 242.95196019621176,
-   "bull": 299.3088493236936
+   "bear": 168.3078846230347,
+   "base": 230.96240427045942,
+   "bull": 284.538109523361
   },
   "verdict": "Overvalued",
   "notes": [],
   "upside": {
-   "fair": -0.38364544715513393,
-   "bear": -0.4958712841371271,
-   "base": -0.3082036498869223,
-   "bull": -0.1477295785082331
+   "fair": -0.41406223150812893,
+   "bear": -0.5207497803951289,
+   "base": -0.3423434486447239,
+   "bull": -0.1897886912401805
   }
  },
  "analyst": {
@@ -97,7 +97,7 @@
   "shares": 14532182000.0,
   "revenue_cagr_3y": 0.07701326503022221,
   "profit_cagr_3y": 0.108664114899788,
-  "pe_5y_median": 35.608669861306694,
+  "pe_5y_median": 34.579208973019185,
   "ev_ebitda_hist_median": 25.855676608479918,
   "consensus_eps_growth": 0.1224,
   "insider_pct": 0.01686,
@@ -121,28 +121,28 @@
    "revenue": 109417000000.0,
    "ebitda": 39015000000.0,
    "net_profit": 29789000000.0,
-   "eps": 2.02
+   "eps": 2.05
   },
   {
    "period": "2026-03-31",
    "revenue": 111184000000.0,
    "ebitda": 39324000000.0,
    "net_profit": 29578000000.0,
-   "eps": 2.01
+   "eps": 2.04
   },
   {
    "period": "2025-12-31",
    "revenue": 143756000000.0,
    "ebitda": 54066000000.0,
    "net_profit": 42097000000.0,
-   "eps": 2.84
+   "eps": 2.9
   },
   {
    "period": "2025-09-30",
    "revenue": 102466000000.0,
    "ebitda": 35554000000.0,
    "net_profit": 27466000000.0,
-   "eps": 1.85
+   "eps": 1.89
   }
  ],
  "peers": [
@@ -156,16 +156,16 @@
   {
    "symbol": "GOOGL",
    "name": "Alphabet Inc.",
-   "pe": 15.664492,
+   "pe": 15.558869,
    "ev_ebitda": 19.358,
    "pb": 5.5917497
   },
   {
    "symbol": "DELL",
    "name": "Dell Technologies Inc.",
-   "pe": 20.523836,
+   "pe": 13.947453,
    "ev_ebitda": 10.888,
-   "pb": -158.30045
+   "pb": -491.6574
   }
  ],
  "market": "S&P 500 is above its 200-day average (7,404 vs 7,360); 1y return 8.7%.",
@@ -220,10 +220,10 @@
    "tag": "neutral"
   },
   {
-   "title": "Michael Burry Says \u2018I Will Short PANW Today\u2019 After Waiting For Better Entry \u2014 Insiders Line Up Over $19M In Share Sales",
-   "url": "https://stocktwits.com/news-articles/markets/equity/michael-burry-short-panw-today-waiting-better-entry-insiders-share-sales/cN5T7SnR9Yp",
-   "date": "2026-12-02T06:22:33Z",
-   "source": "Stocktwits",
+   "title": "\u2018China Doesn\u2019t Operate That Way\u2019: Daniel Newman Reacts to Jensen Huang\u2019s Warning, Says Beijing Didn\u2019t Skip EVs Over Tesla, Won\u2019t Skip AI Over Nvidia",
+   "url": "https://finance.yahoo.com/technology/ai/articles/china-doesn-t-operate-way-032154968.html",
+   "date": "2026-12-02T03:21:54Z",
+   "source": "Benzinga",
    "tag": "neutral"
   }
  ],
@@ -1271,10 +1271,10 @@
   {
    "date": "2026-12-02",
    "price": 351.19,
-   "fair": 216.45755541358852,
-   "bear": 177.04496372388235,
-   "base": 242.95196019621176,
-   "bull": 299.3088493236936,
+   "fair": 205.7754849166602,
+   "bear": 168.3078846230347,
+   "base": 230.96240427045942,
+   "bull": 284.538109523361,
    "verdict": "Overvalued",
    "score": 85
   }
