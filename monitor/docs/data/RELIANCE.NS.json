@@ -7,7 +7,7 @@
  "sector": "Energy",
  "industry": "Oil & Gas Refining & Marketing",
  "is_financial": false,
- "updated": "2026-12-02T10:39:34+00:00",
+ "updated": "2026-12-02T10:40:22+00:00",
  "quote_time": "2026-12-02T09:58:07+00:00",
  "data_source": "Yahoo Finance (via yfinance)",
  "price": {
@@ -195,9 +195,9 @@
   },
   {
    "title": "Jio Platforms breaks India's IPO record",
-   "url": "https://www.axios.com/2026/10/28/jio-platforms-ipo-india#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-media",
+   "url": "https://www.axios.com/2026/10/28/jio-platforms-ipo-india#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI",
    "date": "2026-10-28T14:32:26Z",
-   "source": "Axios Media",
+   "source": "Axios",
    "tag": "positive"
   }
  ],
