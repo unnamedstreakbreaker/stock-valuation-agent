@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T11:06:33+00:00",
+ "updated": "2026-12-02T11:18:49+00:00",
  "benchmark": "Nifty IT",
  "companies": [
   {
@@ -17,7 +17,7 @@
    "fair_value": 2652.457356625568,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:38+00:00"
+   "updated": "2026-12-02T11:18:11+00:00"
   },
   {
    "symbol": "INFY.NS",
@@ -34,7 +34,7 @@
    "fair_value": 15.795702606225223,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:40+00:00"
+   "updated": "2026-12-02T11:18:13+00:00"
   },
   {
    "symbol": "HCLTECH.NS",
@@ -51,7 +51,7 @@
    "fair_value": 13.680064867409378,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:43+00:00"
+   "updated": "2026-12-02T11:18:15+00:00"
   },
   {
    "symbol": "WIPRO.NS",
@@ -68,7 +68,7 @@
    "fair_value": 214.69935470777645,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:46+00:00"
+   "updated": "2026-12-02T11:18:16+00:00"
   },
   {
    "symbol": "TECHM.NS",
@@ -85,7 +85,7 @@
    "fair_value": 698.1256074568973,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:48+00:00"
+   "updated": "2026-12-02T11:18:18+00:00"
   },
   {
    "symbol": "LTM.NS",
@@ -102,7 +102,7 @@
    "fair_value": 3926.0204191421153,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:51+00:00"
+   "updated": "2026-12-02T11:18:20+00:00"
   },
   {
    "symbol": "PERSISTENT.NS",
@@ -119,7 +119,7 @@
    "fair_value": 3882.5507561201966,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:54+00:00"
+   "updated": "2026-12-02T11:18:22+00:00"
   },
   {
    "symbol": "COFORGE.NS",
@@ -136,7 +136,7 @@
    "fair_value": 1655.4386680776336,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:05:57+00:00"
+   "updated": "2026-12-02T11:18:24+00:00"
   },
   {
    "symbol": "MPHASIS.NS",
@@ -153,7 +153,7 @@
    "fair_value": 36487.71099891415,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:00+00:00"
+   "updated": "2026-12-02T11:18:25+00:00"
   },
   {
    "symbol": "OFSS.NS",
@@ -170,7 +170,7 @@
    "fair_value": 7822.3759631814555,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:02+00:00"
+   "updated": "2026-12-02T11:18:27+00:00"
   },
   {
    "symbol": "KPITTECH.NS",
@@ -187,7 +187,7 @@
    "fair_value": 688.2477610805339,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:04+00:00"
+   "updated": "2026-12-02T11:18:29+00:00"
   },
   {
    "symbol": "TATAELXSI.NS",
@@ -204,7 +204,7 @@
    "fair_value": 3270.7017445436736,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:07+00:00"
+   "updated": "2026-12-02T11:18:31+00:00"
   },
   {
    "symbol": "LTTS.NS",
@@ -221,7 +221,7 @@
    "fair_value": 3354.844353865932,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:09+00:00"
+   "updated": "2026-12-02T11:18:33+00:00"
   },
   {
    "symbol": "TATATECH.NS",
@@ -233,12 +233,12 @@
    "pred_5d": 704.2203684625648,
    "expected_return": 0.008911702668430888,
    "prob_up": 0.57108649439983,
-   "skill": -0.08207029544517863,
+   "skill": -0.08207029544517797,
    "direction_hit": 0.5,
    "fair_value": 334.09878266386363,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:12+00:00"
+   "updated": "2026-12-02T11:18:35+00:00"
   },
   {
    "symbol": "CYIENT.NS",
@@ -255,7 +255,7 @@
    "fair_value": 983.231485694594,
    "verdict": "Overvalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:15+00:00"
+   "updated": "2026-12-02T11:18:37+00:00"
   },
   {
    "symbol": "SONATSOFTW.NS",
@@ -272,7 +272,7 @@
    "fair_value": 359.7942948676364,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:17+00:00"
+   "updated": "2026-12-02T11:18:38+00:00"
   },
   {
    "symbol": "BSOFT.NS",
@@ -289,7 +289,7 @@
    "fair_value": 399.91945769477877,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:19+00:00"
+   "updated": "2026-12-02T11:18:40+00:00"
   },
   {
    "symbol": "ZENSARTECH.NS",
@@ -306,7 +306,7 @@
    "fair_value": 548.2969189933991,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:22+00:00"
+   "updated": "2026-12-02T11:18:42+00:00"
   },
   {
    "symbol": "MASTEK.NS",
@@ -323,7 +323,7 @@
    "fair_value": 2370.782987950127,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:25+00:00"
+   "updated": "2026-12-02T11:18:43+00:00"
   },
   {
    "symbol": "HAPPSTMNDS.NS",
@@ -340,7 +340,7 @@
    "fair_value": 6570.95121561863,
    "verdict": "Undervalued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:28+00:00"
+   "updated": "2026-12-02T11:18:45+00:00"
   },
   {
    "symbol": "NEWGEN.NS",
@@ -357,7 +357,7 @@
    "fair_value": 404.17130517369753,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:30+00:00"
+   "updated": "2026-12-02T11:18:47+00:00"
   },
   {
    "symbol": "INTELLECT.NS",
@@ -374,7 +374,7 @@
    "fair_value": 601.7264120073694,
    "verdict": "Fairly valued",
    "as_of": "2026-12-02",
-   "updated": "2026-12-02T11:06:33+00:00"
+   "updated": "2026-12-02T11:18:49+00:00"
   }
  ],
  "failed": []
