@@ -111,6 +111,8 @@ def value(d: dict) -> dict[str, Any]:
                               "detail": f"10y FCF, growth {g:.1%} fading to {tg:.0%}, ke {ke:.0%}"}
         elif _num(d.get("fcf_ttm")) is not None and _num(d.get("fcf_ttm")) <= 0:
             notes.append("DCF skipped: FCF <= 0.")
+        elif dv is not None:
+            notes.append("DCF skipped: discounted FCF does not cover net debt (value <= 0).")
 
     # drop outliers when 3 methods
     used = dict(methods)
