@@ -2,7 +2,8 @@
 
 Type a company name → it is validated against Yahoo Finance listings → current price, base (fair) price and 12-month bear/base/bull targets are computed → the company is monitored hourly against that first prediction.
 
-**Live:** https://unnamedstreakbreaker.github.io/stock-valuation-agent/
+**Live:** https://raw.githack.com/unnamedstreakbreaker/stock-valuation-agent/main/monitor/docs/index.html
+(or https://unnamedstreakbreaker.github.io/stock-valuation-agent/ once GitHub Pages is set to *GitHub Actions*)
 
 ## How it works
 - `engine/fetch.py` – resolves a name/ticker on Yahoo Finance (prefers the NSE listing for Indian companies) and pulls price, statements, ratios, consensus, ownership, news.

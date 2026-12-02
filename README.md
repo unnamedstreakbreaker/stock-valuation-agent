@@ -79,4 +79,4 @@ The workflow runs only when you start it, so it never spends API credits on its 
 
 ## Live monitor (web UI)
 
-`monitor/` holds a self-contained dashboard: type a company name, it is validated on Yahoo Finance, valued with the same method, and re-checked hourly against its first prediction. Live at https://unnamedstreakbreaker.github.io/stock-valuation-agent/ (see `monitor/README.md`).
+`monitor/` holds a self-contained dashboard: type a company name, it is validated on Yahoo Finance, valued with the same method, and re-checked hourly against its first prediction. Live at https://raw.githack.com/unnamedstreakbreaker/stock-valuation-agent/main/monitor/docs/index.html (see `monitor/README.md`).

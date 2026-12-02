@@ -102,14 +102,18 @@ jobs:
           NUM: ${{ github.event.issue.number }}
         run: |
           echo "" >> result.md
-          echo "Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> result.md
+          echo "Dashboard: https://raw.githack.com/${{ github.repository }}/main/monitor/docs/index.html" >> result.md
           gh issue comment "$NUM" --body-file result.md
           gh issue close "$NUM"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/configure-pages@v5
+        continue-on-error: true   # Pages may be off; data is still committed and served via raw.githack
+      - if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: monitor/docs
       - id: deploy
+        if: steps.pages.outcome == 'success'
         uses: actions/deploy-pages@v4
     environment:
       name: github-pages
