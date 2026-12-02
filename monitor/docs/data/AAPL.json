@@ -7,7 +7,7 @@
  "sector": "Technology",
  "industry": "Consumer Electronics",
  "is_financial": false,
- "updated": "2026-12-02T10:37:44+00:00",
+ "updated": "2026-12-02T10:38:46+00:00",
  "quote_time": "2026-12-01T21:00:01+00:00",
  "data_source": "Yahoo Finance (via yfinance)",
  "price": {
@@ -114,7 +114,7 @@
    "revenue": 114477000000.0,
    "ebitda": 39081000000.0,
    "net_profit": 30711000000.0,
-   "eps": null
+   "eps": 2.11
   },
   {
    "period": "2026-06-30",

@@ -7,7 +7,7 @@
  "sector": "Energy",
  "industry": "Oil & Gas Refining & Marketing",
  "is_financial": false,
- "updated": "2026-12-02T10:37:41+00:00",
+ "updated": "2026-12-02T10:38:45+00:00",
  "quote_time": "2026-12-02T09:58:07+00:00",
  "data_source": "Yahoo Finance (via yfinance)",
  "price": {
@@ -24,28 +24,35 @@
   "growth_source": "consensus EPS growth",
   "methods": {
    "pe": {
-    "value": 341.315333676,
-    "multiple": 5.6248407,
-    "detail": "EPS 60.68 x P/E 5.6 (peer median 5.6, own 5y median None)",
-    "weight": 1.0
+    "value": 1434.6813665658844,
+    "multiple": 23.643397603261114,
+    "detail": "EPS 60.68 x P/E 23.6 (peer median None, own 5y median 23.6)",
+    "weight": 0.533
+   },
+   "ev_ebitda": {
+    "value": 1372.0570874758887,
+    "multiple": 11.227806501486448,
+    "detail": "(EBITDA x 11.2 [own historical median] - net debt) / shares",
+    "weight": 0.467
    }
   },
   "used": [
-   "pe"
+   "pe",
+   "ev_ebitda"
   ],
-  "fair_value": 341.315333676,
+  "fair_value": 1405.4567029905531,
   "targets": {
-   "bear": 265.7617714134807,
-   "base": 366.3337476344508,
-   "bull": 452.68482047781043
+   "bear": 1094.3448072165645,
+   "base": 1508.4766793197605,
+   "bull": 1864.0501978928553
   },
-  "verdict": "Overvalued",
+  "verdict": "Fairly valued",
   "notes": [],
   "upside": {
-   "fair": -0.747005163682455,
-   "bear": -0.8030081006497067,
-   "base": -0.728460642180379,
-   "bull": -0.6644542135662216
+   "fair": 0.04177355495556534,
+   "bear": -0.18883343916939843,
+   "base": 0.11813555653380825,
+   "bull": 0.38169905706979135
   }
  },
  "analyst": {
@@ -68,7 +75,7 @@
   "red_flags": [],
   "outlook": "Neutral"
  },
- "confidence": "Low",
+ "confidence": "Medium",
  "ratios": {
   "eps_ttm": 60.68,
   "pe_ttm": 22.233025,
@@ -81,11 +88,11 @@
   "ocf_to_net_profit": 2.2659602624057866,
   "fcf_ttm": 118661251072.0,
   "net_debt": 2417350148096.0,
-  "shares": null,
+  "shares": 13531641722.346737,
   "revenue_cagr_3y": 0.0639405357459426,
   "profit_cagr_3y": 0.0658907750634663,
-  "pe_5y_median": null,
-  "ev_ebitda_hist_median": null,
+  "pe_5y_median": 23.643397603261114,
+  "ev_ebitda_hist_median": 11.227806501486448,
   "consensus_eps_growth": 0.0733,
   "insider_pct": 0.51862997,
   "institution_pct": 0.28484,
@@ -101,60 +108,38 @@
    "revenue": 3306010000000.0,
    "ebitda": 470940000000.0,
    "net_profit": 255480000000.0,
-   "eps": null
+   "eps": 18.88
   },
   {
    "period": "2026-06-30",
    "revenue": 3094680000000.0,
    "ebitda": 389670000000.0,
    "net_profit": 209460000000.0,
-   "eps": null
+   "eps": 15.48
   },
   {
    "period": "2026-03-31",
    "revenue": 2940590000000.0,
    "ebitda": 337800000000.0,
    "net_profit": 169710000000.0,
-   "eps": null
+   "eps": 12.54
   },
   {
    "period": "2025-12-31",
    "revenue": 2649050000000.0,
    "ebitda": 363100000000.0,
    "net_profit": 186450000000.0,
-   "eps": null
+   "eps": 13.78
   },
   {
    "period": "2025-06-30",
    "revenue": 2436320000000.0,
    "ebitda": 441820000000.0,
    "net_profit": 269940000000.0,
-   "eps": null
+   "eps": 19.95
   }
  ],
- "peers": [
-  {
-   "symbol": "ONGC.NS",
-   "name": "OIL AND NATURAL GAS CORP.",
-   "pe": 5.6248407,
-   "ev_ebitda": 4.332,
-   "pb": 0.6940323
-  },
-  {
-   "symbol": "IOC.NS",
-   "name": "INDIAN OIL CORP LTD",
-   "pe": 4.1148686,
-   "ev_ebitda": 3.593,
-   "pb": 0.8335597
-  },
-  {
-   "symbol": "BPCL.NS",
-   "name": "BHARAT PETROLEUM CORP  LT",
-   "pe": 8.099945,
-   "ev_ebitda": 6.706,
-   "pb": 1.225388
-  }
- ],
+ "peers": [],
  "market": "Nifty 50 is above its 200-day average (25,670 vs 24,006); 1y return -1.4%.",
  "news": [
   {
@@ -208,9 +193,9 @@
   },
   {
    "title": "Jio Platforms breaks India's IPO record",
-   "url": "https://www.axios.com/2026/10/28/jio-platforms-ipo-india#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-AI",
+   "url": "https://www.axios.com/2026/10/28/jio-platforms-ipo-india#utm_source=yahoo_finance&utm_medium=partner&utm_campaign=subs-partner-yahoo-finance-media",
    "date": "2026-10-28T14:32:26Z",
-   "source": "Axios",
+   "source": "Axios Media",
    "tag": "positive"
   }
  ],
@@ -219,14 +204,12 @@
   "Trading above 200-DMA"
  ],
  "risks": [
-  "1y return -12.8% vs Nifty 50 -1.4%",
-  "Price above model fair value"
+  "1y return -12.8% vs Nifty 50 -1.4%"
  ],
  "data_gaps": [
-  "Shares outstanding",
-  "5y median P/E",
   "Promoter pledge % and 1y change",
-  "FII/DII 1y change"
+  "FII/DII 1y change",
+  "Peer set (own historical multiples used instead; add peers to refine)"
  ],
  "chart": [
   [
@@ -1238,11 +1221,11 @@
   {
    "date": "2026-12-02",
    "price": 1349.1,
-   "fair": 341.315333676,
-   "bear": 265.7617714134807,
-   "base": 366.3337476344508,
-   "bull": 452.68482047781043,
-   "verdict": "Overvalued",
+   "fair": 1405.4567029905531,
+   "bear": 1094.3448072165645,
+   "base": 1508.4766793197605,
+   "bull": 1864.0501978928553,
+   "verdict": "Fairly valued",
    "score": 58
   }
  ],
@@ -1251,6 +1234,11 @@
    "time": "2026-12-02T10:37:41+00:00",
    "type": "info",
    "message": "Monitoring started at 1,349.10; base 12m target 366.33."
+  },
+  {
+   "time": "2026-12-02T10:38:45+00:00",
+   "type": "verdict",
+   "message": "Verdict changed: Overvalued -> Fairly valued."
   }
  ]
 }
