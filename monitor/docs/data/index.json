@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T10:38:46+00:00",
+ "updated": "2026-12-02T10:39:37+00:00",
  "companies": [
   {
    "symbol": "RELIANCE.NS",
@@ -18,7 +18,7 @@
    "score": 58,
    "outlook": "Neutral",
    "confidence": "Medium",
-   "updated": "2026-12-02T10:38:45+00:00",
+   "updated": "2026-12-02T10:39:34+00:00",
    "alerts": 2,
    "last_alert": {
     "time": "2026-12-02T10:38:45+00:00",
@@ -43,7 +43,7 @@
    "score": 85,
    "outlook": "Strong",
    "confidence": "High",
-   "updated": "2026-12-02T10:38:46+00:00",
+   "updated": "2026-12-02T10:39:37+00:00",
    "alerts": 1,
    "last_alert": {
     "time": "2026-12-02T10:37:44+00:00",
