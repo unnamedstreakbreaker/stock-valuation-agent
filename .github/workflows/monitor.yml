@@ -106,8 +106,6 @@ jobs:
           gh issue comment "$NUM" --body-file result.md
           gh issue close "$NUM"
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: monitor/docs
