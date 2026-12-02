@@ -16,7 +16,7 @@ import traceback
 import pandas as pd
 import yfinance as yf
 
-from .fetch import gather
+from .fetch import gather, resolve
 from .predict import forecast, signals
 from .valuation import score, tag_news, value
 
@@ -136,7 +136,16 @@ def main(argv=None):
     rows, failed = {}, []
     for sym, name, group in todo:
         try:
-            r = build_one(sym, name, group, bench)
+            try:
+                r = build_one(sym, name, group, bench)
+            except Exception:
+                # ticker may have changed (renames/mergers): look the company up by name on NSE
+                hit = resolve(name)
+                if not hit or not hit["symbol"].endswith(".NS") or hit["symbol"] == sym:
+                    raise
+                print(f"{sym} not found, using {hit['symbol']} ({hit['name']})")
+                r = build_one(hit["symbol"], name, group, bench)
+                sym = r["symbol"]
             fc = r["forecast"]
             rows[sym] = {"symbol": sym, "nse_code": r["nse_code"], "name": r["name"], "group": group,
                          "price": r["price"]["current"], "day_change_pct": r["price"]["day_change_pct"],
@@ -151,8 +160,7 @@ def main(argv=None):
             failed.append(sym)
             print("FAILED", sym)
     # keep previous rows for companies that failed this run
-    order = [u[0] for u in UNIVERSE]
-    allrows = [rows.get(s) or prev.get(s) for s in order]
+    allrows = list(rows.values()) + [r for s, r in prev.items() if s not in rows and s in failed]
     idx_file.write_text(json.dumps({"updated": now_iso(), "benchmark": "Nifty IT",
                                     "companies": [r for r in allrows if r], "failed": failed}, indent=1, default=str))
     return 0 if len(failed) < len(todo) else 1
