@@ -1,0 +1,4 @@
+[
+  {"symbol": "RELIANCE.NS", "query": "Reliance Industries", "peers": ["ONGC.NS", "IOC.NS", "BPCL.NS"], "added": "2026-12-02T10:00:00+00:00"},
+  {"symbol": "AAPL", "query": "Apple", "peers": ["MSFT", "GOOGL", "DELL"], "added": "2026-12-02T10:00:00+00:00"}
+]

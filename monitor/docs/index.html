@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Valuation Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#" class="brand"><span class="logo">◆</span> Valuation Monitor</a>
+  <span id="updated" class="muted"></span>
+</header>
+
+<main>
+  <section class="search">
+    <form id="searchForm" autocomplete="off">
+      <input id="q" placeholder="Company name or ticker, e.g. Tata Motors, INFY.NS, Microsoft" aria-label="Company">
+      <button type="submit">Check</button>
+    </form>
+    <div id="searchResult"></div>
+  </section>
+
+  <section id="listView">
+    <h2>Watchlist <span class="muted small">ranked by 12-month base-case upside</span></h2>
+    <div class="tablewrap"><table id="rank" class="grid"></table></div>
+    <p class="muted small">Prices refresh hourly during NSE and US market hours. Each refresh re-runs the valuation and checks every company against its first prediction.</p>
+  </section>
+
+  <section id="detailView" hidden></section>
+</main>
+
+<footer class="muted small">
+  Data: Yahoo Finance via yfinance. Valuation: P/E, EV/EBITDA, DCF blend (P/B for banks).
+  Research output based on stated assumptions, not investment advice.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

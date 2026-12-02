@@ -76,3 +76,7 @@ The workflow runs only when you start it, so it never spends API credits on its 
 - Banks and NBFCs should be valued on P/B and ROE, not EV/EBITDA or FCF. Add a P/B method before using it for financials.
 - Quotes found through search can be delayed or stale. Check `as_of_date`.
 - This is a research tool, not investment advice.
+
+## Live monitor (web UI)
+
+`monitor/` holds a self-contained dashboard: type a company name, it is validated on Yahoo Finance, valued with the same method, and re-checked hourly against its first prediction. Live at https://unnamedstreakbreaker.github.io/stock-valuation-agent/ (see `monitor/README.md`).
