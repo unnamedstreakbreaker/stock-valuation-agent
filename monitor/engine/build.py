@@ -27,7 +27,7 @@ DATA = ROOT / "docs" / "data"
 UNIVERSE = [
     ("TCS.NS", "Tata Consultancy Services", "Nifty IT"), ("INFY.NS", "Infosys", "Nifty IT"),
     ("HCLTECH.NS", "HCL Technologies", "Nifty IT"), ("WIPRO.NS", "Wipro", "Nifty IT"),
-    ("TECHM.NS", "Tech Mahindra", "Nifty IT"), ("LTIM.NS", "LTIMindtree", "Nifty IT"),
+    ("TECHM.NS", "Tech Mahindra", "Nifty IT"), ("LTM.NS", "LTM (formerly LTIMindtree)", "Nifty IT"),
     ("PERSISTENT.NS", "Persistent Systems", "Nifty IT"), ("COFORGE.NS", "Coforge", "Nifty IT"),
     ("MPHASIS.NS", "Mphasis", "Nifty IT"), ("OFSS.NS", "Oracle Financial Services Software", "Nifty IT"),
     ("KPITTECH.NS", "KPIT Technologies", "Other NSE software"), ("TATAELXSI.NS", "Tata Elxsi", "Other NSE software"),
