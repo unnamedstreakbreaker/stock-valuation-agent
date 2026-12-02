@@ -1,1 +1,55 @@
-{"updated": null, "companies": []}
+{
+ "updated": "2026-12-02T10:37:44+00:00",
+ "companies": [
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "exchange": "NasdaqGS",
+   "currency": "USD",
+   "current": 351.19,
+   "fair": 216.45755541358852,
+   "targets": {
+    "bear": 177.04496372388235,
+    "base": 242.95196019621176,
+    "bull": 299.3088493236936
+   },
+   "upside_base": -0.3082036498869223,
+   "verdict": "Overvalued",
+   "score": 85,
+   "outlook": "Strong",
+   "confidence": "High",
+   "updated": "2026-12-02T10:37:44+00:00",
+   "alerts": 1,
+   "last_alert": {
+    "time": "2026-12-02T10:37:44+00:00",
+    "type": "info",
+    "message": "Monitoring started at 351.19; base 12m target 242.95."
+   }
+  },
+  {
+   "symbol": "RELIANCE.NS",
+   "name": "Reliance Industries Limited",
+   "exchange": "NSE",
+   "currency": "INR",
+   "current": 1349.1,
+   "fair": 341.315333676,
+   "targets": {
+    "bear": 265.7617714134807,
+    "base": 366.3337476344508,
+    "bull": 452.68482047781043
+   },
+   "upside_base": -0.728460642180379,
+   "verdict": "Overvalued",
+   "score": 58,
+   "outlook": "Neutral",
+   "confidence": "Low",
+   "updated": "2026-12-02T10:37:41+00:00",
+   "alerts": 1,
+   "last_alert": {
+    "time": "2026-12-02T10:37:41+00:00",
+    "type": "info",
+    "message": "Monitoring started at 1,349.10; base 12m target 366.33."
+   }
+  }
+ ]
+}
