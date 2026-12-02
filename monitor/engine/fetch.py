@@ -202,6 +202,16 @@ def gather(symbol: str, peers: list[str] | None = None) -> dict:
     if d["ebitda_ttm"] is None and ebitda_q is not None and len(ebitda_q) >= 4:
         d["ebitda_ttm"] = float(ebitda_q.tail(4).sum())
     d["shares"] = _num(info.get("sharesOutstanding")) or _num(info.get("impliedSharesOutstanding"))
+    if not d["shares"] and _num(info.get("marketCap")) and d["price"]:
+        d["shares"] = _num(info.get("marketCap")) / d["price"]
+    if not d["shares"] and _num(info.get("netIncomeToCommon")) and d["eps_ttm"]:
+        d["shares"] = _num(info.get("netIncomeToCommon")) / d["eps_ttm"]
+    if d["shares"]:  # derive missing per-share EPS from net income
+        if (eps_a is None or not len(eps_a)) and ni_a is not None:
+            eps_a = ni_a / d["shares"]
+        for qq in quarters:
+            if qq["eps"] is None and qq["net_profit"] is not None:
+                qq["eps"] = round(qq["net_profit"] / d["shares"], 2)
     debt, cash = _num(info.get("totalDebt")), _num(info.get("totalCash"))
     d["net_debt"] = (debt or 0) - (cash or 0) if (debt is not None or cash is not None) else None
     fcf_a, ocf_a = _row(cf, "Free Cash Flow"), _row(cf, "Operating Cash Flow")
